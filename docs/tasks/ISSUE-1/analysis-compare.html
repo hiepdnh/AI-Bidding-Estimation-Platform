@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So sánh phương án — ISSUE-1</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #6a6a6a;
+    --border: #e5e5e5; --accent: #2563eb; --hover: #f5f5f5;
+    --ok: #16a34a; --warn: #d97706; --err: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f0f0f; --fg: #e5e5e5; --muted: #999;
+            --border: #2a2a2a; --hover: #1a1a1a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; max-width: 1200px; margin: 0 auto;
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+               "Yu Gothic", sans-serif;
+         background: var(--bg); color: var(--fg); }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  .toolbar { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+  input[type="search"] { padding: 8px 12px; border: 1px solid var(--border);
+                          border-radius: 6px; font-size: 14px; flex: 1; min-width: 200px;
+                          background: var(--bg); color: var(--fg); }
+  button { padding: 8px 14px; border: 1px solid var(--border); border-radius: 6px;
+           background: var(--bg); color: var(--fg); cursor: pointer; font-size: 14px; }
+  button:hover { background: var(--hover); }
+  button.primary { background: var(--accent); color: white; border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border);
+           text-align: left; vertical-align: top; }
+  th { background: var(--hover); cursor: pointer; user-select: none;
+       font-weight: 600; font-size: 13px; }
+  th[data-sortable]::after { content: " ⇅"; color: var(--muted); font-size: 11px; }
+  th.sort-asc::after { content: " ↑"; color: var(--accent); }
+  th.sort-desc::after { content: " ↓"; color: var(--accent); }
+  tr:hover { background: var(--hover); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 12px;
+          font-size: 12px; font-weight: 500; }
+  .pill-ok { background: #dcfce7; color: #166534; }
+  .pill-warn { background: #fef3c7; color: #92400e; }
+  .pill-err { background: #fee2e2; color: #991b1b; }
+  details { margin: 8px 0; }
+  summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+  code { background: var(--hover); padding: 2px 6px; border-radius: 3px;
+         font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; }
+  .chosen { font-weight: 700; }
+  @media print {
+    body { padding: 0; max-width: none; }
+    .toolbar, button { display: none; }
+    th { background: #eee !important; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<h1>So sánh phương án — ISSUE-1: Khởi tạo Next.js Project + Docker</h1>
+<div class="meta">ISSUE-1 · 2026-06-07 22:35 JST · One-shot artifact (không commit)</div>
+
+<div class="toolbar">
+  <input type="search" data-filter="#options" placeholder="Filter phương án...">
+</div>
+
+<table id="options">
+  <thead><tr>
+    <th data-sortable>Phương án</th>
+    <th data-sortable data-type="number">Effort (h)</th>
+    <th data-sortable>Risk</th>
+    <th data-sortable>Files chạm</th>
+    <th>Ưu</th>
+    <th>Nhược</th>
+  </tr></thead>
+  <tbody>
+    <tr>
+      <td>A: Minimal Bootstrap</td>
+      <td>4-6</td>
+      <td><span class="pill pill-ok">Low-Med</span></td>
+      <td>~15</td>
+      <td>Đúng AC, ít scope creep, dễ debug</td>
+      <td>Không có migration workflow; phải patch sau</td>
+    </tr>
+    <tr>
+      <td class="chosen">B: Bootstrap + Migration ✅ ĐÃ CHỌN</td>
+      <td>6-8</td>
+      <td><span class="pill pill-warn">Medium</span></td>
+      <td>~18</td>
+      <td>DB lifecycle rõ ràng; dễ mở rộng schema sau</td>
+      <td>Nhiều moving parts; cần quyết định auto-migrate khi Docker start</td>
+    </tr>
+    <tr>
+      <td>C: Bootstrap + Full Domain Schema</td>
+      <td>8-12</td>
+      <td><span class="pill pill-warn">Medium</span></td>
+      <td>~20+</td>
+      <td>Tiến gần kiến trúc đích, giảm refactor sau</td>
+      <td>Scope creep; schema domain có thể chưa ổn định</td>
+    </tr>
+  </tbody>
+</table>
+
+<details><summary>Phương án A — Minimal Bootstrap (chi tiết)</summary>
+<p>Khởi tạo Next.js App Router + TypeScript + Tailwind + shadcn/ui, cấu hình Drizzle SQLite với 1 bảng test tối thiểu, Docker multistage và compose mount <code>./data</code>.</p>
+<p><strong>Không chọn vì:</strong> Ưu tiên maintainability, cần DB lifecycle rõ ràng sớm thay vì patch sau.</p>
+</details>
+
+<details><summary>Phương án B — Bootstrap + Migration Workflow (chi tiết) ✅ ĐÃ CHỌN</summary>
+<p>Giống PA A nhưng thêm <code>drizzle-kit</code> migration flow chính thức: scripts <code>db:generate</code>, <code>db:migrate</code>, <code>db:push</code>, migration output trong <code>drizzle/</code>.</p>
+<p><strong>Chọn vì:</strong> Priority maintainability + chuẩn Nhật. DB lifecycle rõ ràng từ đầu, dễ mở rộng schema. Vẫn kiểm soát scope (chỉ test table).</p>
+</details>
+
+<details><summary>Phương án C — Bootstrap + Full Domain Schema (chi tiết)</summary>
+<p>Khởi tạo app như PA A nhưng scaffold toàn bộ bảng domain theo <code>data-model.md</code> thay vì chỉ 1 bảng test.</p>
+<p><strong>Không chọn vì:</strong> Scope creep cho ISSUE-1. Schema domain cần confirm đầy đủ; tách sang issue sau.</p>
+</details>
+
+<script>
+document.querySelectorAll('th[data-sortable]').forEach(th => {
+  th.addEventListener('click', () => {
+    const table = th.closest('table');
+    const tbody = table.querySelector('tbody');
+    const idx = Array.from(th.parentNode.children).indexOf(th);
+    const type = th.dataset.type || 'string';
+    const asc = !th.classList.contains('sort-asc');
+    table.querySelectorAll('th').forEach(t => t.classList.remove('sort-asc', 'sort-desc'));
+    th.classList.toggle('sort-asc', asc);
+    th.classList.toggle('sort-desc', !asc);
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    rows.sort((a, b) => {
+      const av = a.children[idx].textContent.trim();
+      const bv = b.children[idx].textContent.trim();
+      const cmp = type === 'number'
+        ? parseFloat(av) - parseFloat(bv)
+        : av.localeCompare(bv, 'vi');
+      return asc ? cmp : -cmp;
+    });
+    rows.forEach(r => tbody.appendChild(r));
+  });
+});
+document.querySelectorAll('input[data-filter]').forEach(input => {
+  input.addEventListener('input', () => {
+    const target = document.querySelector(input.dataset.filter);
+    const q = input.value.toLowerCase();
+    target.querySelectorAll('tbody tr').forEach(tr => {
+      tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

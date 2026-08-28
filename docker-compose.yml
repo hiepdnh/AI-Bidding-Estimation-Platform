@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      DATABASE_URL: /app/data/app.db
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": {
+    "paths": ["E:\\AI Bootcamp\\AI-Bidding-Estimation-Platform\\.opencode\\skills"]
+  },
+  "command": {
+    "arch:adr": { "description": "Tạo Architecture Decision Record", "template": "Sử dụng skill arch-adr để tạo ADR." },
+    "arch:review": { "description": "Review kiến trúc, phát hiện vấn đề", "template": "Sử dụng skill arch-review để review kiến trúc." },
+    "ba:reverse": { "description": "Reverse engineer codebase brownfield", "template": "Sử dụng skill ba-reverse để phân tích codebase legacy." },
+    "ba:spec": { "description": "Chuyển yêu cầu thô thành tài liệu đặc tả nghiệp vụ", "template": "Sử dụng skill ba-spec để tạo spec từ yêu cầu." },
+    "ba:user-story": { "description": "Chuyển spec thành User Stories với AC chuẩn", "template": "Sử dụng skill ba-user-story để tạo User Stories." },
+    "be:bridge": { "description": "Dịch yêu cầu khách Nhật, tạo tài liệu song ngữ JP-VN", "template": "Sử dụng skill be-bridge để hỗ trợ Bridge Engineer." },
+    "be:changerequest": { "description": "Quản lý Change Request, phân tích impact", "template": "Sử dụng skill be-changerequest để xử lý Change Request." },
+    "be:glossary": { "description": "Duy trì glossary JP-VN-EN", "template": "Sử dụng skill be-glossary để cập nhật glossary." },
+    "dev:analyze": { "description": "Phân tích task và đề xuất phương án implement", "template": "Sử dụng skill dev-analyze để phân tích task." },
+    "dev:debug": { "description": "Debug lỗi — tìm root cause trước khi fix", "template": "Sử dụng skill dev-debug để debug lỗi." },
+    "dev:implement": { "description": "Implement code theo plan đã chọn", "template": "Sử dụng skill dev-implement để triển khai code." },
+    "dev:pr": { "description": "Tạo PR description chuẩn", "template": "Sử dụng skill dev-pr để tạo PR description." },
+    "dev:review": { "description": "Review code toàn diện trước merge", "template": "Sử dụng skill dev-review để review code." },
+    "docs:project": { "description": "Cập nhật tài liệu dự án (README, AGENTS.md, ...)", "template": "Sử dụng skill docs-project để cập nhật tài liệu dự án." },
+    "docs:update": { "description": "Cập nhật Baseline Docs sau task", "template": "Sử dụng skill docs-update để cập nhật baseline docs." },
+    "install": { "description": "Cài Agentic Development Lifecycle framework", "template": "Sử dụng skill install để cài framework vào project." },
+    "ops:deploy": { "description": "Tạo deployment checklist, CI gate, rollback plan", "template": "Sử dụng skill ops-deploy để chuẩn bị deploy." },
+    "ops:incident": { "description": "Triage incident, tạo RCA template", "template": "Sử dụng skill ops-incident để xử lý incident." },
+    "pm:breakdown": { "description": "Phân rã Epic/User Stories thành Tasks", "template": "Sử dụng skill pm-breakdown để phân rã tasks." },
+    "pm:dashboard": { "description": "Generate static HTML dashboard sprint", "template": "Sử dụng skill pm-dashboard để tạo dashboard." },
+    "pm:handover": { "description": "Tạo gói tài liệu bàn giao dự án", "template": "Sử dụng skill pm-handover để tạo tài liệu handover." },
+    "pm:ideate": { "description": "Refine ý tưởng mờ nhạt thành concept rõ ràng", "template": "Sử dụng skill pm-ideate để refine ý tưởng." },
+    "pm:kickoff": { "description": "Bootstrap dự án greenfield mới", "template": "Sử dụng skill pm-kickoff để khởi tạo dự án mới." },
+    "pm:maintain": { "description": "Workflow cho dự án maintenance/sustain", "template": "Sử dụng skill pm-maintain cho chế độ bảo trì." },
+    "pm:release": { "description": "Tạo Release Notes tự động", "template": "Sử dụng skill pm-release để tạo release notes." },
+    "pm:status": { "description": "Tổng hợp trạng thái sprint, status report", "template": "Sử dụng skill pm-status để báo cáo sprint." },
+    "qa:bug": { "description": "Tạo bug report chuẩn", "template": "Sử dụng skill qa-bug để tạo bug report." },
+    "qa:regression": { "description": "Tạo regression test checklist trước release", "template": "Sử dụng skill qa-regression để tạo regression test." },
+    "qa:testplan": { "description": "Tạo test plan toàn diện từ spec", "template": "Sử dụng skill qa-testplan để tạo test plan." },
+    "sec:review": { "description": "Security review trước merge", "template": "Sử dụng skill sec-review để review bảo mật." },
+    "sm:retro": { "description": "Facilitate sprint retrospective", "template": "Sử dụng skill sm-retro để tổ chức retrospective." },
+    "sm:standup": { "description": "Tổng hợp daily standup", "template": "Sử dụng skill sm-standup để tổng hợp standup." }
+  }
+}
