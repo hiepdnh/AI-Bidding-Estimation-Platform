@@ -1,31 +1,34 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from "node:fs";
+import path from "node:path";
 
-import Database from 'better-sqlite3';
-import { drizzle } from 'drizzle-orm/better-sqlite3';
-import { sql } from 'drizzle-orm';
+import Database from "better-sqlite3";
+import { drizzle } from "drizzle-orm/better-sqlite3";
 
-import { healthChecks } from './schema';
+import * as schema from "./schema";
 
-const databaseUrl = process.env.DATABASE_URL ?? './data/app.db';
-const dbDir = path.dirname(path.resolve(databaseUrl));
+const databaseUrl = process.env.DATABASE_URL ?? "./data/app.db";
 
-function ensureDbDir() { if (!fs.existsSync(dbDir)) fs.mkdirSync(dbDir, { recursive: true }); }
-
-export function createDb() {
-  ensureDbDir();
-  const client = new Database(databaseUrl);
-  client.pragma('journal_mode = WAL');
-  return drizzle(client);
+declare global {
+  // eslint-disable-next-line no-var
+  var __sqliteClient: Database.Database | undefined;
 }
 
-export async function getDbHealthStatus() {
-  try {
-    const db = createDb();
-    db.run(sql`create table if not exists health_check (id integer primary key autoincrement, status text not null default 'ok', checked_at integer not null default (unixepoch()))`);
-    const rows = db.select({ count: sql<number>`count(*)` }).from(healthChecks).all();
-    return { databaseUrl, connected: true, rowCount: Number(rows[0]?.count ?? 0) };
-  } catch {
-    return { databaseUrl, connected: false, rowCount: 0 };
-  }
+function createClient(): Database.Database {
+  const dbDir = path.dirname(path.resolve(databaseUrl));
+  if (!fs.existsSync(dbDir)) fs.mkdirSync(dbDir, { recursive: true });
+  const client = new Database(databaseUrl);
+  client.pragma("journal_mode = WAL");
+  client.pragma("foreign_keys = ON");
+  return client;
+}
+
+// Reuse a single connection across Next.js dev HMR reloads and server actions.
+const client = globalThis.__sqliteClient ?? createClient();
+if (process.env.NODE_ENV !== "production") globalThis.__sqliteClient = client;
+
+export const db = drizzle(client, { schema });
+
+/** Used by the standalone migration runner (lib/db/migrate.ts), which needs the raw drizzle handle. */
+export function createDb() {
+  return db;
 }

@@ -5,6 +5,8 @@ services:
       - '3000:3000'
     environment:
       AI_PROVIDER: ${AI_PROVIDER:-mock}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-gpt-4o}
       DATABASE_URL: /app/data/app.db
     volumes:
       - ./data:/app/data
